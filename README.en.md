@@ -1,0 +1,101 @@
+# UInput Input
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+
+Single-line text input with sizes, invalid state, clearable and prefix/suffix slots.
+
+- Category：Form
+- Since：0.1.0
+- Docs：[input](../../../docs/en/components/input.md)
+
+## Install
+
+```bash
+pnpm add @uilo/kit-input
+```
+
+Import styles：
+
+```ts
+import '@uilo/kit-input/style.css';
+```
+
+## Usage
+
+```vue
+<script setup lang="ts">
+import { UFormField } from '@uilo/kit-form-field';
+import { ref } from 'vue';
+
+import { UInput } from '@uilo/kit-input';
+
+const value = ref('uilo');
+const invalid = ref('bad value');
+</script>
+
+<template>
+  <div class="demo">
+    <UInput v-model="value" placeholder="App name" />
+    <UInput v-model="value" clearable placeholder="Clearable" clear-label="Clear">
+      <template #prefix>⌕</template>
+    </UInput>
+    <UFormField label="App ID" hint="Lowercase letters, digits and dots" html-for="app-id">
+      <UInput id="app-id" size="sm" placeholder="com.example.app" />
+    </UFormField>
+    <UFormField label="Invalid value" error="Enter a valid URL" html-for="bad">
+      <UInput id="bad" v-model="invalid" invalid />
+    </UFormField>
+    <UInput model-value="Read-only content" readonly />
+    <UInput model-value="Disabled content" disabled />
+  </div>
+</template>
+
+<style scoped>
+.demo {
+  display: grid;
+  gap: var(--uilo-space-3);
+  max-width: 420px;
+}
+</style>
+```
+
+## API
+
+### Props
+
+| Prop            | Type        | Default    | Description                                |
+| --------------- | ----------- | ---------- | ------------------------------------------ |
+| `modelValue?`   | `string     | number`    | `''`                                       | Bound value. |
+| `type?`         | `'text'     | 'password' | 'email'                                    | 'search'     | 'number' | 'url' | 'tel'` | `'text'` | Native input type. |
+| `size?`         | `InputSize` | `'md'`     | Control height.                            |
+| `placeholder?`  | `string`    | `—`        | Placeholder text.                          |
+| `disabled?`     | `boolean`   | `false`    | Whether interaction is disabled.           |
+| `readonly?`     | `boolean`   | `false`    | Read-only.                                 |
+| `invalid?`      | `boolean`   | `false`    | Invalid state, sets aria-invalid.          |
+| `clearable?`    | `boolean`   | `false`    | Show a clear button when there is a value. |
+| `id?`           | `string`    | `—`        | Native id.                                 |
+| `name?`         | `string`    | `—`        | Native name.                               |
+| `autocomplete?` | `string`    | `—`        | Native autocomplete.                       |
+| `clearLabel?`   | `string`    | `—`        | Accessible name for the clear button.      |
+
+### Events
+
+| Event               | Payload               | Description                               |
+| ------------------- | --------------------- | ----------------------------------------- |
+| `update:modelValue` | `[value: string]`     | Emitted when the value changes.           |
+| `input`             | `[value: string]`     | Mirrors the native input event.           |
+| `change`            | `[value: string]`     | Emitted on blur or commit.                |
+| `clear`             | `[]`                  | Emitted when the clear button is clicked. |
+| `focus`             | `[event: FocusEvent]` | Emitted on focus.                         |
+| `blur`              | `[event: FocusEvent]` | Emitted on blur.                          |
+
+### Slots
+
+| Slot     | Description       |
+| -------- | ----------------- |
+| `prefix` | Leading content.  |
+| `suffix` | Trailing content. |
+
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
