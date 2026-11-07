@@ -6,7 +6,6 @@ Single-line text input with sizes, invalid state, clearable and prefix/suffix sl
 
 - Category：Form
 - Since：0.1.0
-- Docs：[input](../../../docs/en/components/input.md)
 
 ## Install
 
@@ -63,37 +62,37 @@ const invalid = ref('bad value');
 
 ### Props
 
-| Prop            | Type        | Default    | Description                                |
-| --------------- | ----------- | ---------- | ------------------------------------------ |
-| `modelValue?`   | `string     | number`    | `''`                                       | Bound value. |
-| `type?`         | `'text'     | 'password' | 'email'                                    | 'search'     | 'number' | 'url' | 'tel'` | `'text'` | Native input type. |
-| `size?`         | `InputSize` | `'md'`     | Control height.                            |
-| `placeholder?`  | `string`    | `—`        | Placeholder text.                          |
-| `disabled?`     | `boolean`   | `false`    | Whether interaction is disabled.           |
-| `readonly?`     | `boolean`   | `false`    | Read-only.                                 |
-| `invalid?`      | `boolean`   | `false`    | Invalid state, sets aria-invalid.          |
-| `clearable?`    | `boolean`   | `false`    | Show a clear button when there is a value. |
-| `id?`           | `string`    | `—`        | Native id.                                 |
-| `name?`         | `string`    | `—`        | Native name.                               |
-| `autocomplete?` | `string`    | `—`        | Native autocomplete.                       |
-| `clearLabel?`   | `string`    | `—`        | Accessible name for the clear button.      |
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `modelValue?` | `string | number` | `''` | Bound value. |
+| `type?` | `'text' | 'password' | 'email' | 'search' | 'number' | 'url' | 'tel'` | `'text'` | Native input type. |
+| `size?` | `InputSize` | `'md'` | Control height. |
+| `placeholder?` | `string` | `—` | Placeholder text. |
+| `disabled?` | `boolean` | `false` | Whether interaction is disabled. |
+| `readonly?` | `boolean` | `false` | Read-only. |
+| `invalid?` | `boolean` | `false` | Invalid state, sets aria-invalid. |
+| `clearable?` | `boolean` | `false` | Show a clear button when there is a value. |
+| `id?` | `string` | `—` | Native id. |
+| `name?` | `string` | `—` | Native name. |
+| `autocomplete?` | `string` | `—` | Native autocomplete. |
+| `clearLabel?` | `string` | `—` | Accessible name for the clear button. |
 
 ### Events
 
-| Event               | Payload               | Description                               |
-| ------------------- | --------------------- | ----------------------------------------- |
-| `update:modelValue` | `[value: string]`     | Emitted when the value changes.           |
-| `input`             | `[value: string]`     | Mirrors the native input event.           |
-| `change`            | `[value: string]`     | Emitted on blur or commit.                |
-| `clear`             | `[]`                  | Emitted when the clear button is clicked. |
-| `focus`             | `[event: FocusEvent]` | Emitted on focus.                         |
-| `blur`              | `[event: FocusEvent]` | Emitted on blur.                          |
+| Event | Payload | Description |
+| --- | --- | --- |
+| `update:modelValue` | `[value: string]` | Emitted when the value changes. |
+| `input` | `[value: string]` | Mirrors the native input event. |
+| `change` | `[value: string]` | Emitted on blur or commit. |
+| `clear` | `[]` | Emitted when the clear button is clicked. |
+| `focus` | `[event: FocusEvent]` | Emitted on focus. |
+| `blur` | `[event: FocusEvent]` | Emitted on blur. |
 
 ### Slots
 
-| Slot     | Description       |
-| -------- | ----------------- |
-| `prefix` | Leading content.  |
+| Slot | Description |
+| --- | --- |
+| `prefix` | Leading content. |
 | `suffix` | Trailing content. |
 
 ## Examples
