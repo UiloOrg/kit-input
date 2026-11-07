@@ -1,0 +1,34 @@
+<script setup lang="ts">
+import { UFormField } from '@uilo/kit-form-field';
+import { ref } from 'vue';
+
+import { UInput } from '../src';
+
+const value = ref('uilo');
+const invalid = ref('bad value');
+</script>
+
+<template>
+  <div class="demo">
+    <UInput v-model="value" placeholder="App name" />
+    <UInput v-model="value" clearable placeholder="Clearable" clear-label="Clear">
+      <template #prefix>⌕</template>
+    </UInput>
+    <UFormField label="App ID" hint="Lowercase letters, digits and dots" html-for="app-id">
+      <UInput id="app-id" size="sm" placeholder="com.example.app" />
+    </UFormField>
+    <UFormField label="Invalid value" error="Enter a valid URL" html-for="bad">
+      <UInput id="bad" v-model="invalid" invalid />
+    </UFormField>
+    <UInput model-value="Read-only content" readonly />
+    <UInput model-value="Disabled content" disabled />
+  </div>
+</template>
+
+<style scoped>
+.demo {
+  display: grid;
+  gap: var(--uilo-space-3);
+  max-width: 420px;
+}
+</style>
