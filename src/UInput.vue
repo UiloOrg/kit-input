@@ -156,7 +156,7 @@ const onClear = (event: MouseEvent): void => {
   background: var(--uilo-color-bg-subtle);
   color: var(--uilo-color-text-muted);
   font-size: var(--uilo-font-size-12);
-  line-height: 1;
+  line-height: var(--uilo-line-height-none);
   cursor: pointer;
 }
 

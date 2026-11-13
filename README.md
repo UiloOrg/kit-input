@@ -62,36 +62,36 @@ const invalid = ref('bad value');
 
 ### 属性
 
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `modelValue?` | `string | number` | `''` | 双向绑定值。 |
-| `type?` | `'text' | 'password' | 'email' | 'search' | 'number' | 'url' | 'tel'` | `'text'` | 原生 input 类型。 |
-| `size?` | `InputSize` | `'md'` | 控件高度。 |
-| `placeholder?` | `string` | `—` | 占位文本。 |
-| `disabled?` | `boolean` | `false` | 是否禁用。 |
-| `readonly?` | `boolean` | `false` | 是否只读。 |
-| `invalid?` | `boolean` | `false` | 错误态，写入 aria-invalid。 |
-| `clearable?` | `boolean` | `false` | 有值时展示清空按钮。 |
-| `id?` | `string` | `—` | 原生 id。 |
-| `name?` | `string` | `—` | 原生 name。 |
-| `autocomplete?` | `string` | `—` | 原生 autocomplete。 |
-| `clearLabel?` | `string` | `—` | 清空按钮的无障碍名称。 |
+| 属性            | 类型        | 默认值     | 说明                        |
+| --------------- | ----------- | ---------- | --------------------------- |
+| `modelValue?`   | `string     | number`    | `''`                        | 双向绑定值。 |
+| `type?`         | `'text'     | 'password' | 'email'                     | 'search'     | 'number' | 'url' | 'tel'` | `'text'` | 原生 input 类型。 |
+| `size?`         | `InputSize` | `'md'`     | 控件高度。                  |
+| `placeholder?`  | `string`    | `—`        | 占位文本。                  |
+| `disabled?`     | `boolean`   | `false`    | 是否禁用。                  |
+| `readonly?`     | `boolean`   | `false`    | 是否只读。                  |
+| `invalid?`      | `boolean`   | `false`    | 错误态，写入 aria-invalid。 |
+| `clearable?`    | `boolean`   | `false`    | 有值时展示清空按钮。        |
+| `id?`           | `string`    | `—`        | 原生 id。                   |
+| `name?`         | `string`    | `—`        | 原生 name。                 |
+| `autocomplete?` | `string`    | `—`        | 原生 autocomplete。         |
+| `clearLabel?`   | `string`    | `—`        | 清空按钮的无障碍名称。      |
 
 ### 事件
 
-| 事件 | 参数 | 说明 |
-| --- | --- | --- |
-| `update:modelValue` | `[value: string]` | 输入值变化。 |
-| `input` | `[value: string]` | 原生 input 事件同步触发。 |
-| `change` | `[value: string]` | 失焦或提交时触发。 |
-| `clear` | `[]` | 点击清空按钮。 |
-| `focus` | `[event: FocusEvent]` | 获得焦点。 |
-| `blur` | `[event: FocusEvent]` | 失去焦点。 |
+| 事件                | 参数                  | 说明                      |
+| ------------------- | --------------------- | ------------------------- |
+| `update:modelValue` | `[value: string]`     | 输入值变化。              |
+| `input`             | `[value: string]`     | 原生 input 事件同步触发。 |
+| `change`            | `[value: string]`     | 失焦或提交时触发。        |
+| `clear`             | `[]`                  | 点击清空按钮。            |
+| `focus`             | `[event: FocusEvent]` | 获得焦点。                |
+| `blur`              | `[event: FocusEvent]` | 失去焦点。                |
 
 ### 插槽
 
-| 插槽 | 说明 |
-| --- | --- |
+| 插槽     | 说明       |
+| -------- | ---------- |
 | `prefix` | 左侧内容。 |
 | `suffix` | 右侧内容。 |
 
