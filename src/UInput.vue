@@ -58,7 +58,7 @@ const onClear = (event: MouseEvent): void => {
       :disabled="disabled"
       :readonly="readonly"
       :autocomplete="autocomplete"
-      :aria-invalid="invalid || undefined"
+      v-bind="invalid ? { 'aria-invalid': 'true' } : {}"
       @input="onInput"
       @change="emit('change', ($event.target as HTMLInputElement).value)"
       @focus="emit('focus', $event)"
