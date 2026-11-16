@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useComponentSize } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { computed, useSlots } from 'vue';
 
 import type { Emits, Props, Slots } from './input.types';
@@ -17,6 +17,7 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<Emits>();
 
 const size = useComponentSize(props, ['sm', 'md', 'lg']);
+const { locale } = useUiloLocale();
 
 defineSlots<Slots>();
 
@@ -67,7 +68,7 @@ const onClear = (event: MouseEvent): void => {
       v-if="clearable && model && !disabled && !readonly"
       type="button"
       class="u-input__clear"
-      :aria-label="clearLabel || undefined"
+      :aria-label="clearLabel || locale.common.clear"
       @click="onClear"
     >
       ×

@@ -2,7 +2,7 @@
 import { UFormField } from '@uilo/kit-form-field';
 import { ref } from 'vue';
 
-import { UInput } from '../src';
+import { UInput } from '@uilo/kit-input';
 
 const value = ref('uilo');
 const invalid = ref('bad value');

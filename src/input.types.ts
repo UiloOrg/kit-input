@@ -47,7 +47,8 @@ export interface Props {
   /** 原生 autocomplete。 */
   autocomplete?: string;
   /** 清空按钮的无障碍名称。
-   * @en Accessible name for the clear button. */
+   * @default 内置“清除”（随 locale）
+   * @en Accessible name for the clear button; defaults to the current locale label. */
   clearLabel?: string;
 }
 

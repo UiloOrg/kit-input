@@ -6,17 +6,12 @@
 
 - 分类：表单
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-input](https://github.com/UiloOrg/kit-input)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-input
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-input/style.css';
 ```
 
 ## 使用
@@ -58,24 +53,28 @@ const invalid = ref('bad value');
 </style>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+
 ## API
 
 ### 属性
 
-| 属性            | 类型        | 默认值     | 说明                        |
-| --------------- | ----------- | ---------- | --------------------------- |
-| `modelValue?`   | `string     | number`    | `''`                        | 双向绑定值。 |
-| `type?`         | `'text'     | 'password' | 'email'                     | 'search'     | 'number' | 'url' | 'tel'` | `'text'` | 原生 input 类型。 |
-| `size?`         | `InputSize` | `'md'`     | 控件高度。                  |
-| `placeholder?`  | `string`    | `—`        | 占位文本。                  |
-| `disabled?`     | `boolean`   | `false`    | 是否禁用。                  |
-| `readonly?`     | `boolean`   | `false`    | 是否只读。                  |
-| `invalid?`      | `boolean`   | `false`    | 错误态，写入 aria-invalid。 |
-| `clearable?`    | `boolean`   | `false`    | 有值时展示清空按钮。        |
-| `id?`           | `string`    | `—`        | 原生 id。                   |
-| `name?`         | `string`    | `—`        | 原生 name。                 |
-| `autocomplete?` | `string`    | `—`        | 原生 autocomplete。         |
-| `clearLabel?`   | `string`    | `—`        | 清空按钮的无障碍名称。      |
+| 属性            | 类型        | 默认值                    | 说明                        |
+| --------------- | ----------- | ------------------------- | --------------------------- |
+| `modelValue?`   | `string     | number`                   | `''`                        | 双向绑定值。 |
+| `type?`         | `'text'     | 'password'                | 'email'                     | 'search'     | 'number' | 'url' | 'tel'` | `'text'` | 原生 input 类型。 |
+| `size?`         | `InputSize` | `'md'`                    | 控件高度。                  |
+| `placeholder?`  | `string`    | `—`                       | 占位文本。                  |
+| `disabled?`     | `boolean`   | `false`                   | 是否禁用。                  |
+| `readonly?`     | `boolean`   | `false`                   | 是否只读。                  |
+| `invalid?`      | `boolean`   | `false`                   | 错误态，写入 aria-invalid。 |
+| `clearable?`    | `boolean`   | `false`                   | 有值时展示清空按钮。        |
+| `id?`           | `string`    | `—`                       | 原生 id。                   |
+| `name?`         | `string`    | `—`                       | 原生 name。                 |
+| `autocomplete?` | `string`    | `—`                       | 原生 autocomplete。         |
+| `clearLabel?`   | `string`    | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。      |
 
 ### 事件
 
@@ -94,7 +93,3 @@ const invalid = ref('bad value');
 | -------- | ---------- |
 | `prefix` | 左侧内容。 |
 | `suffix` | 右侧内容。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法

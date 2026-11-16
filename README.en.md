@@ -6,17 +6,12 @@ Single-line text input with sizes, invalid state, clearable and prefix/suffix sl
 
 - Category：Form
 - Since：0.1.0
+- Repository：[UiloOrg/kit-input](https://github.com/UiloOrg/kit-input)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-input
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-input/style.css';
 ```
 
 ## Usage
@@ -58,24 +53,28 @@ const invalid = ref('bad value');
 </style>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
 
-| Prop            | Type        | Default    | Description                                |
-| --------------- | ----------- | ---------- | ------------------------------------------ |
-| `modelValue?`   | `string     | number`    | `''`                                       | Bound value. |
-| `type?`         | `'text'     | 'password' | 'email'                                    | 'search'     | 'number' | 'url' | 'tel'` | `'text'` | Native input type. |
-| `size?`         | `InputSize` | `'md'`     | Control height.                            |
-| `placeholder?`  | `string`    | `—`        | Placeholder text.                          |
-| `disabled?`     | `boolean`   | `false`    | Whether interaction is disabled.           |
-| `readonly?`     | `boolean`   | `false`    | Read-only.                                 |
-| `invalid?`      | `boolean`   | `false`    | Invalid state, sets aria-invalid.          |
-| `clearable?`    | `boolean`   | `false`    | Show a clear button when there is a value. |
-| `id?`           | `string`    | `—`        | Native id.                                 |
-| `name?`         | `string`    | `—`        | Native name.                               |
-| `autocomplete?` | `string`    | `—`        | Native autocomplete.                       |
-| `clearLabel?`   | `string`    | `—`        | Accessible name for the clear button.      |
+| Prop            | Type        | Default                   | Description                                |
+| --------------- | ----------- | ------------------------- | ------------------------------------------ |
+| `modelValue?`   | `string     | number`                   | `''`                                       | Bound value. |
+| `type?`         | `'text'     | 'password'                | 'email'                                    | 'search'     | 'number' | 'url' | 'tel'` | `'text'` | Native input type. |
+| `size?`         | `InputSize` | `'md'`                    | Control height.                            |
+| `placeholder?`  | `string`    | `—`                       | Placeholder text.                          |
+| `disabled?`     | `boolean`   | `false`                   | Whether interaction is disabled.           |
+| `readonly?`     | `boolean`   | `false`                   | Read-only.                                 |
+| `invalid?`      | `boolean`   | `false`                   | Invalid state, sets aria-invalid.          |
+| `clearable?`    | `boolean`   | `false`                   | Show a clear button when there is a value. |
+| `id?`           | `string`    | `—`                       | Native id.                                 |
+| `name?`         | `string`    | `—`                       | Native name.                               |
+| `autocomplete?` | `string`    | `—`                       | Native autocomplete.                       |
+| `clearLabel?`   | `string`    | `内置“清除”（随 locale）` | Accessible name for the clear button.      |
 
 ### Events
 
@@ -94,7 +93,3 @@ const invalid = ref('bad value');
 | -------- | ----------------- |
 | `prefix` | Leading content.  |
 | `suffix` | Trailing content. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
