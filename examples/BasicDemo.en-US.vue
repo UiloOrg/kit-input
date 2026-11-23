@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { UFormField } from '@uilo/kit-form-field';
+import { UIcon } from '@uilo/kit-icon';
 import { ref } from 'vue';
 
 import { UInput } from '@uilo/kit-input';
@@ -12,7 +13,7 @@ const invalid = ref('bad value');
   <div class="demo">
     <UInput v-model="value" placeholder="App name" />
     <UInput v-model="value" clearable placeholder="Clearable" clear-label="Clear">
-      <template #prefix>⌕</template>
+      <template #prefix><UIcon name="search" size="sm" /></template>
     </UInput>
     <UFormField label="App ID" hint="Lowercase letters, digits and dots" html-for="app-id">
       <UInput id="app-id" size="sm" placeholder="com.example.app" />

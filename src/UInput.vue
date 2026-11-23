@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
+import { UIcon } from '@uilo/kit-icon';
 import { computed, useSlots } from 'vue';
 
 import type { Emits, Props, Slots } from './input.types';
@@ -47,6 +48,15 @@ const onClear = (event: MouseEvent): void => {
     class="u-input"
     :class="[`u-input--${size}`, { 'is-disabled': disabled, 'is-invalid': invalid }]"
   >
+    <button
+      v-if="slots.prepend"
+      type="button"
+      class="u-input__prepend"
+      :disabled="disabled"
+      @click="emit('prepend')"
+    >
+      <slot name="prepend" />
+    </button>
     <span v-if="slots.prefix" class="u-input__prefix"><slot name="prefix" /></span>
     <input
       :id="id"
@@ -71,18 +81,29 @@ const onClear = (event: MouseEvent): void => {
       :aria-label="clearLabel || locale.common.clear"
       @click="onClear"
     >
-      ×
+      <UIcon name="close" size="sm" />
     </button>
     <span v-if="slots.suffix" class="u-input__suffix"><slot name="suffix" /></span>
+    <button
+      v-if="slots.append"
+      type="button"
+      class="u-input__append"
+      :disabled="disabled"
+      @click="emit('append')"
+    >
+      <slot name="append" />
+    </button>
   </div>
 </template>
 
 <style scoped>
 .u-input {
+  --input-padding-x: var(--uilo-space-3);
+
   display: inline-flex;
   align-items: center;
-  gap: var(--uilo-space-2);
   width: 100%;
+  overflow: hidden;
   border: 1px solid var(--uilo-color-border-input);
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
@@ -107,20 +128,24 @@ const onClear = (event: MouseEvent): void => {
 }
 
 .u-input--sm {
+  --input-padding-x: var(--uilo-space-2);
+
   height: var(--uilo-control-height-sm);
-  padding: 0 var(--uilo-space-2);
+  padding: 0 var(--input-padding-x);
   font-size: var(--uilo-font-size-12);
 }
 
 .u-input--md {
   height: var(--uilo-control-height-md);
-  padding: 0 var(--uilo-space-3);
+  padding: 0 var(--input-padding-x);
   font-size: var(--uilo-font-size-13);
 }
 
 .u-input--lg {
+  --input-padding-x: var(--uilo-space-4);
+
   height: var(--uilo-control-height-lg);
-  padding: 0 var(--uilo-space-4);
+  padding: 0 var(--input-padding-x);
   font-size: var(--uilo-font-size-14);
 }
 
@@ -138,30 +163,88 @@ const onClear = (event: MouseEvent): void => {
   color: var(--uilo-color-text-muted);
 }
 
+.u-input__prepend,
+.u-input__append {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  gap: var(--uilo-space-1);
+  padding: 0 var(--input-padding-x);
+  border: 0;
+  background: var(--uilo-color-bg-accent);
+  color: var(--uilo-color-text-primary);
+  font: inherit;
+}
+
+.u-input:has(.u-input__prepend) {
+  padding-left: 0;
+}
+
+.u-input:has(.u-input__append) {
+  padding-right: 0;
+}
+
+.u-input__prepend {
+  border-right: 1px solid var(--uilo-color-border-default);
+  cursor: pointer;
+}
+
+.u-input__append {
+  border-left: 1px solid var(--uilo-color-border-default);
+  cursor: pointer;
+}
+
+.u-input__prepend:hover:not(:disabled),
+.u-input__append:hover:not(:disabled) {
+  background: var(--uilo-color-bg-subtle);
+}
+
+.u-input__prepend:active:not(:disabled),
+.u-input__append:active:not(:disabled) {
+  background: var(--uilo-color-border-subtle);
+}
+
+.u-input__prepend:disabled,
+.u-input__append:disabled {
+  color: var(--uilo-color-text-disabled);
+  cursor: not-allowed;
+}
+
 .u-input__prefix,
 .u-input__suffix {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   color: var(--uilo-color-text-muted);
+}
+
+.u-input__prefix {
+  margin-right: var(--uilo-space-2);
+}
+
+.u-input__suffix {
+  margin-left: var(--uilo-space-2);
 }
 
 .u-input__clear {
   display: inline-flex;
+  margin-left: var(--uilo-space-2);
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
   padding: 0;
   border: 0;
   border-radius: var(--uilo-radius-full);
-  background: var(--uilo-color-bg-subtle);
+  background: transparent;
   color: var(--uilo-color-text-muted);
-  font-size: var(--uilo-font-size-12);
-  line-height: var(--uilo-line-height-none);
   cursor: pointer;
 }
 
 .u-input__clear:hover {
+  background: var(--uilo-color-bg-subtle);
   color: var(--uilo-color-text-primary);
 }
 </style>

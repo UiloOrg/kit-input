@@ -40,6 +40,28 @@ describe('UInput', () => {
     expect(custom.find('.u-input__clear').attributes('aria-label')).toBe('移除');
   });
 
+  it('渲染贴边前后缀按钮并触发事件', async () => {
+    const wrapper = mount(UInput, {
+      props: { modelValue: '' },
+      slots: { prepend: 'https://', append: '搜索' },
+    });
+    expect(wrapper.find('.u-input__prepend').exists()).toBe(true);
+    expect(wrapper.find('.u-input__append').exists()).toBe(true);
+    await wrapper.find('.u-input__prepend').trigger('click');
+    await wrapper.find('.u-input__append').trigger('click');
+    expect(wrapper.emitted('prepend')).toHaveLength(1);
+    expect(wrapper.emitted('append')).toHaveLength(1);
+  });
+
+  it('禁用时贴边按钮不可点击', async () => {
+    const wrapper = mount(UInput, {
+      props: { modelValue: '', disabled: true },
+      slots: { prepend: '前缀', append: '后缀' },
+    });
+    expect(wrapper.find('.u-input__prepend').attributes('disabled')).toBeDefined();
+    expect(wrapper.find('.u-input__append').attributes('disabled')).toBeDefined();
+  });
+
   it('无效态与尺寸类名、禁用属性', () => {
     const wrapper = mount(UInput, {
       props: { invalid: true, size: 'lg', disabled: true },

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { UFormField } from '@uilo/kit-form-field';
+import { UIcon } from '@uilo/kit-icon';
 import { ref } from 'vue';
 
 import { UInput } from '@uilo/kit-input';
@@ -12,7 +13,7 @@ const invalid = ref('bad value');
   <div class="demo">
     <UInput v-model="value" placeholder="应用名称" />
     <UInput v-model="value" clearable placeholder="可清空" clear-label="清空">
-      <template #prefix>⌕</template>
+      <template #prefix><UIcon name="search" size="sm" /></template>
     </UInput>
     <UFormField label="应用 ID" hint="小写字母、数字与点" html-for="app-id">
       <UInput id="app-id" size="sm" placeholder="com.example.app" />

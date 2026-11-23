@@ -21,5 +21,6 @@
   "slots.prefix": "Leading content.",
   "slots.suffix": "Trailing content.",
   "examples.BasicDemo": "Basic usage",
-  "props.clearLabel": "Accessible name for the clear button."
+  "props.clearLabel": "Accessible name for the clear button.",
+  "examples.FeaturesDemo": "Prefix and suffix"
 }

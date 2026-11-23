@@ -66,12 +66,38 @@ export interface Emits {
   focus: [event: FocusEvent];
   /** 失去焦点。 */
   blur: [event: FocusEvent];
+  /**
+   * 点击前缀按钮（prepend 插槽）。
+   * @en Fired when the attached prepend button is clicked.
+   */
+  prepend: [];
+  /**
+   * 点击后缀按钮（append 插槽）。
+   * @en Fired when the attached append button is clicked.
+   */
+  append: [];
 }
 
 /** 输入框插槽。 */
 export interface Slots {
-  /** 左侧内容。 */
+  /**
+   * 左侧贴边按钮，例如协议前缀或筛选；点击触发 prepend 事件。
+   * @en Attached button on the left, e.g. a protocol prefix or filter; clicking emits prepend.
+   */
+  prepend: () => unknown;
+  /**
+   * 输入区左侧内容，例如搜索图标。
+   * @en Leading content inside the field, e.g. a search icon.
+   */
   prefix: () => unknown;
-  /** 右侧内容。 */
+  /**
+   * 输入区右侧内容，例如单位。
+   * @en Trailing content inside the field, e.g. a unit.
+   */
   suffix: () => unknown;
+  /**
+   * 右侧贴边按钮，例如搜索按钮；点击触发 append 事件。
+   * @en Attached button on the right, e.g. a search button; clicking emits append.
+   */
+  append: () => unknown;
 }
