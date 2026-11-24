@@ -1,6 +1,8 @@
 # UInput 输入框
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-input/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 单行文本输入，支持尺寸、无效态、可清空与前后缀。
 
@@ -57,41 +59,55 @@ const invalid = ref('bad value');
 ## 示例
 
 - `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：FeaturesDemo
+- `FeaturesDemo.vue`：前缀与后缀
 
 ## API
 
 ### 属性
 
-| 属性            | 类型        | 默认值                    | 说明                        |
-| --------------- | ----------- | ------------------------- | --------------------------- |
-| `modelValue?`   | `string     | number`                   | `''`                        | 双向绑定值。 |
-| `type?`         | `'text'     | 'password'                | 'email'                     | 'search'     | 'number' | 'url' | 'tel'` | `'text'` | 原生 input 类型。 |
-| `size?`         | `InputSize` | `'md'`                    | 控件高度。                  |
-| `placeholder?`  | `string`    | `—`                       | 占位文本。                  |
-| `disabled?`     | `boolean`   | `false`                   | 是否禁用。                  |
-| `readonly?`     | `boolean`   | `false`                   | 是否只读。                  |
-| `invalid?`      | `boolean`   | `false`                   | 错误态，写入 aria-invalid。 |
-| `clearable?`    | `boolean`   | `false`                   | 有值时展示清空按钮。        |
-| `id?`           | `string`    | `—`                       | 原生 id。                   |
-| `name?`         | `string`    | `—`                       | 原生 name。                 |
-| `autocomplete?` | `string`    | `—`                       | 原生 autocomplete。         |
-| `clearLabel?`   | `string`    | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。      |
+| 属性            | 类型                                                                        | 默认值                    | 说明                        |
+| --------------- | --------------------------------------------------------------------------- | ------------------------- | --------------------------- |
+| `modelValue?`   | `string \| number`                                                          | `''`                      | 双向绑定值。                |
+| `type?`         | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'` | `'text'`                  | 原生 input 类型。           |
+| `size?`         | `InputSize`                                                                 | `'md'`                    | 控件高度。                  |
+| `placeholder?`  | `string`                                                                    | `—`                       | 占位文本。                  |
+| `disabled?`     | `boolean`                                                                   | `false`                   | 是否禁用。                  |
+| `readonly?`     | `boolean`                                                                   | `false`                   | 是否只读。                  |
+| `invalid?`      | `boolean`                                                                   | `false`                   | 错误态，写入 aria-invalid。 |
+| `clearable?`    | `boolean`                                                                   | `false`                   | 有值时展示清空按钮。        |
+| `id?`           | `string`                                                                    | `—`                       | 原生 id。                   |
+| `name?`         | `string`                                                                    | `—`                       | 原生 name。                 |
+| `autocomplete?` | `string`                                                                    | `—`                       | 原生 autocomplete。         |
+| `clearLabel?`   | `string`                                                                    | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。      |
 
 ### 事件
 
-| 事件                | 参数                  | 说明                      |
-| ------------------- | --------------------- | ------------------------- |
-| `update:modelValue` | `[value: string]`     | 输入值变化。              |
-| `input`             | `[value: string]`     | 原生 input 事件同步触发。 |
-| `change`            | `[value: string]`     | 失焦或提交时触发。        |
-| `clear`             | `[]`                  | 点击清空按钮。            |
-| `focus`             | `[event: FocusEvent]` | 获得焦点。                |
-| `blur`              | `[event: FocusEvent]` | 失去焦点。                |
+| 事件                | 参数                  | 说明                           |
+| ------------------- | --------------------- | ------------------------------ |
+| `update:modelValue` | `[value: string]`     | 输入值变化。                   |
+| `input`             | `[value: string]`     | 原生 input 事件同步触发。      |
+| `change`            | `[value: string]`     | 失焦或提交时触发。             |
+| `clear`             | `[]`                  | 点击清空按钮。                 |
+| `focus`             | `[event: FocusEvent]` | 获得焦点。                     |
+| `blur`              | `[event: FocusEvent]` | 失去焦点。                     |
+| `prepend`           | `[]`                  | 点击前缀按钮（prepend 插槽）。 |
+| `append`            | `[]`                  | 点击后缀按钮（append 插槽）。  |
 
 ### 插槽
 
-| 插槽     | 说明       |
-| -------- | ---------- |
-| `prefix` | 左侧内容。 |
-| `suffix` | 右侧内容。 |
+| 插槽      | 参数 | 说明                                                      |
+| --------- | ---- | --------------------------------------------------------- |
+| `prepend` | —    | 左侧贴边按钮，例如协议前缀或筛选；点击触发 prepend 事件。 |
+| `prefix`  | —    | 输入区左侧内容，例如搜索图标。                            |
+| `suffix`  | —    | 输入区右侧内容，例如单位。                                |
+| `append`  | —    | 右侧贴边按钮，例如搜索按钮；点击触发 append 事件。        |
+
+### 类型定义
+
+#### `InputSize`
+
+输入框尺寸。
+
+```ts
+'sm' | 'md' | 'lg';
+```

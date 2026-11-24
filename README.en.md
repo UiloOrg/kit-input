@@ -1,6 +1,8 @@
 # UInput Input
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-input/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Single-line text input with sizes, invalid state, clearable and prefix/suffix slots.
 
@@ -57,41 +59,55 @@ const invalid = ref('bad value');
 ## Examples
 
 - `BasicDemo.en-US.vue`: Basic usage
-- `FeaturesDemo.en-US.vue`: Full input options
+- `FeaturesDemo.en-US.vue`: Prefix and suffix
 
 ## API
 
 ### Props
 
-| Prop            | Type        | Default                   | Description                                |
-| --------------- | ----------- | ------------------------- | ------------------------------------------ |
-| `modelValue?`   | `string     | number`                   | `''`                                       | Bound value. |
-| `type?`         | `'text'     | 'password'                | 'email'                                    | 'search'     | 'number' | 'url' | 'tel'` | `'text'` | Native input type. |
-| `size?`         | `InputSize` | `'md'`                    | Control height.                            |
-| `placeholder?`  | `string`    | `—`                       | Placeholder text.                          |
-| `disabled?`     | `boolean`   | `false`                   | Whether interaction is disabled.           |
-| `readonly?`     | `boolean`   | `false`                   | Read-only.                                 |
-| `invalid?`      | `boolean`   | `false`                   | Invalid state, sets aria-invalid.          |
-| `clearable?`    | `boolean`   | `false`                   | Show a clear button when there is a value. |
-| `id?`           | `string`    | `—`                       | Native id.                                 |
-| `name?`         | `string`    | `—`                       | Native name.                               |
-| `autocomplete?` | `string`    | `—`                       | Native autocomplete.                       |
-| `clearLabel?`   | `string`    | `内置“清除”（随 locale）` | Accessible name for the clear button.      |
+| Prop            | Type                                                                        | Default                   | Description                                |
+| --------------- | --------------------------------------------------------------------------- | ------------------------- | ------------------------------------------ |
+| `modelValue?`   | `string \| number`                                                          | `''`                      | Bound value.                               |
+| `type?`         | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'` | `'text'`                  | Native input type.                         |
+| `size?`         | `InputSize`                                                                 | `'md'`                    | Control height.                            |
+| `placeholder?`  | `string`                                                                    | `—`                       | Placeholder text.                          |
+| `disabled?`     | `boolean`                                                                   | `false`                   | Whether interaction is disabled.           |
+| `readonly?`     | `boolean`                                                                   | `false`                   | Read-only.                                 |
+| `invalid?`      | `boolean`                                                                   | `false`                   | Invalid state, sets aria-invalid.          |
+| `clearable?`    | `boolean`                                                                   | `false`                   | Show a clear button when there is a value. |
+| `id?`           | `string`                                                                    | `—`                       | Native id.                                 |
+| `name?`         | `string`                                                                    | `—`                       | Native name.                               |
+| `autocomplete?` | `string`                                                                    | `—`                       | Native autocomplete.                       |
+| `clearLabel?`   | `string`                                                                    | `内置“清除”（随 locale）` | Accessible name for the clear button.      |
 
 ### Events
 
-| Event               | Payload               | Description                               |
-| ------------------- | --------------------- | ----------------------------------------- |
-| `update:modelValue` | `[value: string]`     | Emitted when the value changes.           |
-| `input`             | `[value: string]`     | Mirrors the native input event.           |
-| `change`            | `[value: string]`     | Emitted on blur or commit.                |
-| `clear`             | `[]`                  | Emitted when the clear button is clicked. |
-| `focus`             | `[event: FocusEvent]` | Emitted on focus.                         |
-| `blur`              | `[event: FocusEvent]` | Emitted on blur.                          |
+| Event               | Payload               | Description                                        |
+| ------------------- | --------------------- | -------------------------------------------------- |
+| `update:modelValue` | `[value: string]`     | Emitted when the value changes.                    |
+| `input`             | `[value: string]`     | Mirrors the native input event.                    |
+| `change`            | `[value: string]`     | Emitted on blur or commit.                         |
+| `clear`             | `[]`                  | Emitted when the clear button is clicked.          |
+| `focus`             | `[event: FocusEvent]` | Emitted on focus.                                  |
+| `blur`              | `[event: FocusEvent]` | Emitted on blur.                                   |
+| `prepend`           | `[]`                  | Fired when the attached prepend button is clicked. |
+| `append`            | `[]`                  | Fired when the attached append button is clicked.  |
 
 ### Slots
 
-| Slot     | Description       |
-| -------- | ----------------- |
-| `prefix` | Leading content.  |
-| `suffix` | Trailing content. |
+| Slot      | Payload | Description                                                                            |
+| --------- | ------- | -------------------------------------------------------------------------------------- |
+| `prepend` | —       | Attached button on the left, e.g. a protocol prefix or filter; clicking emits prepend. |
+| `prefix`  | —       | Leading content.                                                                       |
+| `suffix`  | —       | Trailing content.                                                                      |
+| `append`  | —       | Attached button on the right, e.g. a search button; clicking emits append.             |
+
+### Type definitions
+
+#### `InputSize`
+
+输入框尺寸。
+
+```ts
+'sm' | 'md' | 'lg';
+```
