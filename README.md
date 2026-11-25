@@ -1,22 +1,22 @@
-# UInput 输入框
+# UInput Input
 
-简体中文 | [English](https://github.com/UiloOrg/kit-input/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-input/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-单行文本输入，支持尺寸、无效态、可清空与前后缀。
+Single-line text input with sizes, invalid state, clearable and prefix/suffix slots.
 
-- 分类：表单
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-input](https://github.com/UiloOrg/kit-input)
+- Category：Form
+- Since：0.1.0
+- Repository：[UiloOrg/kit-input](https://github.com/UiloOrg/kit-input)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-input
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -32,18 +32,18 @@ const invalid = ref('bad value');
 
 <template>
   <div class="demo">
-    <UInput v-model="value" placeholder="应用名称" />
-    <UInput v-model="value" clearable placeholder="可清空" clear-label="清空">
+    <UInput v-model="value" placeholder="App name" />
+    <UInput v-model="value" clearable placeholder="Clearable" clear-label="Clear">
       <template #prefix><UIcon name="search" size="sm" /></template>
     </UInput>
-    <UFormField label="应用 ID" hint="小写字母、数字与点" html-for="app-id">
+    <UFormField label="App ID" hint="Lowercase letters, digits and dots" html-for="app-id">
       <UInput id="app-id" size="sm" placeholder="com.example.app" />
     </UFormField>
-    <UFormField label="非法值" error="请输入合法地址" html-for="bad">
+    <UFormField label="Invalid value" error="Enter a valid URL" html-for="bad">
       <UInput id="bad" v-model="invalid" invalid />
     </UFormField>
-    <UInput model-value="只读内容" readonly />
-    <UInput model-value="禁用内容" disabled />
+    <UInput model-value="Read-only content" readonly />
+    <UInput model-value="Disabled content" disabled />
   </div>
 </template>
 
@@ -56,53 +56,53 @@ const invalid = ref('bad value');
 </style>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：前缀与后缀
+- `BasicDemo.en-US.vue`: Basic usage
+- `FeaturesDemo.en-US.vue`: Prefix and suffix
 
 ## API
 
-### 属性
+### Props
 
-| 属性            | 类型                                                                        | 默认值                    | 说明                        |
-| --------------- | --------------------------------------------------------------------------- | ------------------------- | --------------------------- |
-| `modelValue?`   | `string \| number`                                                          | `''`                      | 双向绑定值。                |
-| `type?`         | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'` | `'text'`                  | 原生 input 类型。           |
-| `size?`         | `InputSize`                                                                 | `'md'`                    | 控件高度。                  |
-| `placeholder?`  | `string`                                                                    | `—`                       | 占位文本。                  |
-| `disabled?`     | `boolean`                                                                   | `false`                   | 是否禁用。                  |
-| `readonly?`     | `boolean`                                                                   | `false`                   | 是否只读。                  |
-| `invalid?`      | `boolean`                                                                   | `false`                   | 错误态，写入 aria-invalid。 |
-| `clearable?`    | `boolean`                                                                   | `false`                   | 有值时展示清空按钮。        |
-| `id?`           | `string`                                                                    | `—`                       | 原生 id。                   |
-| `name?`         | `string`                                                                    | `—`                       | 原生 name。                 |
-| `autocomplete?` | `string`                                                                    | `—`                       | 原生 autocomplete。         |
-| `clearLabel?`   | `string`                                                                    | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。      |
+| Prop            | Type                                                                        | Default                   | Description                                |
+| --------------- | --------------------------------------------------------------------------- | ------------------------- | ------------------------------------------ |
+| `modelValue?`   | `string \| number`                                                          | `''`                      | Bound value.                               |
+| `type?`         | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'` | `'text'`                  | Native input type.                         |
+| `size?`         | `InputSize`                                                                 | `'md'`                    | Control height.                            |
+| `placeholder?`  | `string`                                                                    | `—`                       | Placeholder text.                          |
+| `disabled?`     | `boolean`                                                                   | `false`                   | Whether interaction is disabled.           |
+| `readonly?`     | `boolean`                                                                   | `false`                   | Read-only.                                 |
+| `invalid?`      | `boolean`                                                                   | `false`                   | Invalid state, sets aria-invalid.          |
+| `clearable?`    | `boolean`                                                                   | `false`                   | Show a clear button when there is a value. |
+| `id?`           | `string`                                                                    | `—`                       | Native id.                                 |
+| `name?`         | `string`                                                                    | `—`                       | Native name.                               |
+| `autocomplete?` | `string`                                                                    | `—`                       | Native autocomplete.                       |
+| `clearLabel?`   | `string`                                                                    | `内置“清除”（随 locale）` | Accessible name for the clear button.      |
 
-### 事件
+### Events
 
-| 事件                | 参数                  | 说明                           |
-| ------------------- | --------------------- | ------------------------------ |
-| `update:modelValue` | `[value: string]`     | 输入值变化。                   |
-| `input`             | `[value: string]`     | 原生 input 事件同步触发。      |
-| `change`            | `[value: string]`     | 失焦或提交时触发。             |
-| `clear`             | `[]`                  | 点击清空按钮。                 |
-| `focus`             | `[event: FocusEvent]` | 获得焦点。                     |
-| `blur`              | `[event: FocusEvent]` | 失去焦点。                     |
-| `prepend`           | `[]`                  | 点击前缀按钮（prepend 插槽）。 |
-| `append`            | `[]`                  | 点击后缀按钮（append 插槽）。  |
+| Event               | Payload               | Description                                        |
+| ------------------- | --------------------- | -------------------------------------------------- |
+| `update:modelValue` | `[value: string]`     | Emitted when the value changes.                    |
+| `input`             | `[value: string]`     | Mirrors the native input event.                    |
+| `change`            | `[value: string]`     | Emitted on blur or commit.                         |
+| `clear`             | `[]`                  | Emitted when the clear button is clicked.          |
+| `focus`             | `[event: FocusEvent]` | Emitted on focus.                                  |
+| `blur`              | `[event: FocusEvent]` | Emitted on blur.                                   |
+| `prepend`           | `[]`                  | Fired when the attached prepend button is clicked. |
+| `append`            | `[]`                  | Fired when the attached append button is clicked.  |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数 | 说明                                                      |
-| --------- | ---- | --------------------------------------------------------- |
-| `prepend` | —    | 左侧贴边按钮，例如协议前缀或筛选；点击触发 prepend 事件。 |
-| `prefix`  | —    | 输入区左侧内容，例如搜索图标。                            |
-| `suffix`  | —    | 输入区右侧内容，例如单位。                                |
-| `append`  | —    | 右侧贴边按钮，例如搜索按钮；点击触发 append 事件。        |
+| Slot      | Payload | Description                                                                            |
+| --------- | ------- | -------------------------------------------------------------------------------------- |
+| `prepend` | —       | Attached button on the left, e.g. a protocol prefix or filter; clicking emits prepend. |
+| `prefix`  | —       | Leading content.                                                                       |
+| `suffix`  | —       | Trailing content.                                                                      |
+| `append`  | —       | Attached button on the right, e.g. a search button; clicking emits append.             |
 
-### 类型定义
+### Type definitions
 
 #### `InputSize`
 
