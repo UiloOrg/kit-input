@@ -1,3 +1,5 @@
 {
+  "meta.title": "输入框",
+  "meta.description": "单行文本输入，支持尺寸、无效态、可清空与前后缀。",
   "examples.FeaturesDemo": "前缀与后缀"
 }
