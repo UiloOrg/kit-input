@@ -1,5 +1,8 @@
 <script lang="ts">
-/** 输入框尺寸。 */
+/**
+ * 输入框尺寸。
+ * @en Input size.
+ */
 export type InputSize = 'sm' | 'md' | 'lg';
 
 /** 输入框属性。 */
@@ -49,6 +52,7 @@ export interface Props {
   autocomplete?: string;
   /** 清空按钮的无障碍名称。
    * @default 内置“清除”（随 locale）
+   * @defaultEn Built-in "Clear" (locale-aware)
    * @en Accessible name for the clear button; defaults to the current locale label. */
   clearLabel?: string;
 }
