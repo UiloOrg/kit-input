@@ -44,12 +44,59 @@ export interface Props {
    * @default false
    */
   clearable?: boolean;
+  /**
+   * 展示字符计数。
+   * @default false
+   * @en Show the character count.
+   */
+  showCount?: boolean;
+  /**
+   * 原生最大长度。
+   * @en Native maximum length.
+   */
+  maxlength?: number;
+  /**
+   * 原生最小长度。
+   * @en Native minimum length.
+   */
+  minlength?: number;
+  /**
+   * 原生 pattern。
+   * @en Native pattern.
+   */
+  pattern?: string;
+  /**
+   * 原生 inputmode。
+   * @en Native inputmode.
+   */
+  inputmode?: 'none' | 'text' | 'tel' | 'url' | 'email' | 'numeric' | 'decimal' | 'search';
+  /**
+   * 是否必填。
+   * @default false
+   * @en Whether required.
+   */
+  required?: boolean;
   /** 原生 id。 */
   id?: string;
   /** 原生 name。 */
   name?: string;
   /** 原生 autocomplete。 */
   autocomplete?: string;
+  /**
+   * 无可见标签时的可访问名称。
+   * @en Accessible name when no visible label is available.
+   */
+  ariaLabel?: string;
+  /**
+   * 关联可见标签的 id。
+   * @en Id of the visible label.
+   */
+  ariaLabelledby?: string;
+  /**
+   * 关联提示或错误文本的 id。
+   * @en Id of the hint or error text.
+   */
+  ariaDescribedby?: string;
   /** 清空按钮的无障碍名称。
    * @default 内置“清除”（随 locale）
    * @defaultEn Built-in "Clear" (locale-aware)
@@ -106,12 +153,28 @@ export interface Slots {
    */
   append: () => unknown;
 }
+
+/** 输入框实例。 */
+export interface Expose {
+  /** 原生输入元素。 */
+  input: HTMLInputElement | null;
+  /** 聚焦。 */
+  focus: () => void;
+  /** 失焦。 */
+  blur: () => void;
+  /** 选中输入内容。 */
+  select: () => void;
+  /** 清空输入。 */
+  clear: () => void;
+}
 </script>
 
 <script setup lang="ts">
 import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
 import { UIcon } from '@uilo/kit-icon';
-import { computed, useSlots } from 'vue';
+import { computed, nextTick, ref, useAttrs, useSlots } from 'vue';
+
+import type { HTMLAttributes } from 'vue';
 
 const props = withDefaults(defineProps<Props>(), {
   modelValue: '',
@@ -121,24 +184,52 @@ const props = withDefaults(defineProps<Props>(), {
   readonly: false,
   invalid: false,
   clearable: false,
+  showCount: false,
+  maxlength: undefined,
+  minlength: undefined,
+  pattern: '',
+  inputmode: undefined,
+  required: false,
+  id: undefined,
+  name: '',
+  autocomplete: '',
+  ariaLabel: '',
+  ariaLabelledby: '',
+  ariaDescribedby: '',
   clearLabel: '',
 });
 const emit = defineEmits<Emits>();
+defineOptions({ inheritAttrs: false });
+defineSlots<Slots>();
 
 const size = useComponentSize(props, ['sm', 'md', 'lg']);
 const { locale } = useUiloLocale();
-
-defineSlots<Slots>();
-
 const slots = useSlots();
+const attrs = useAttrs();
+const inputRef = ref<HTMLInputElement>();
 const model = computed({
   get: () => String(props.modelValue ?? ''),
   set: (value: string) => emit('update:modelValue', value),
 });
+const rootAttrs = computed(() => ({
+  class: attrs.class as HTMLAttributes['class'],
+  style: attrs.style as HTMLAttributes['style'],
+}));
+const controlAttrs = computed(() => {
+  const rest = { ...attrs };
+  delete rest.class;
+  delete rest.style;
+  return rest;
+});
+const count = computed(() => model.value.length);
+const countText = computed(() =>
+  props.maxlength === undefined ? String(count.value) : `${count.value} / ${props.maxlength}`,
+);
 
 const clear = (): void => {
   model.value = '';
   emit('clear');
+  void nextTick(() => inputRef.value?.focus());
 };
 
 const onInput = (event: Event): void => {
@@ -149,12 +240,22 @@ const onClear = (event: MouseEvent): void => {
   event.stopPropagation();
   clear();
 };
+
+const focus = (): void => inputRef.value?.focus();
+const blur = (): void => inputRef.value?.blur();
+const select = (): void => inputRef.value?.select();
+
+defineExpose({ input: inputRef, focus, blur, select, clear });
 </script>
 
 <template>
   <div
+    v-bind="rootAttrs"
     class="u-input"
-    :class="[`u-input--${size}`, { 'is-disabled': disabled, 'is-invalid': invalid }]"
+    :class="[
+      `u-input--${size}`,
+      { 'is-disabled': disabled, 'is-readonly': readonly, 'is-invalid': invalid },
+    ]"
   >
     <button
       v-if="slots.prepend"
@@ -167,16 +268,26 @@ const onClear = (event: MouseEvent): void => {
     </button>
     <span v-if="slots.prefix" class="u-input__prefix"><slot name="prefix" /></span>
     <input
+      v-bind="controlAttrs"
       :id="id"
+      ref="inputRef"
       v-model="model"
       class="u-input__control"
       :type="type"
-      :name="name"
+      :name="name || undefined"
       :placeholder="placeholder"
       :disabled="disabled"
       :readonly="readonly"
-      :autocomplete="autocomplete"
-      v-bind="invalid ? { 'aria-invalid': 'true' } : {}"
+      :autocomplete="autocomplete || undefined"
+      :required="required"
+      :maxlength="maxlength"
+      :minlength="minlength"
+      :pattern="pattern || undefined"
+      :inputmode="inputmode"
+      :aria-label="ariaLabel || undefined"
+      :aria-labelledby="ariaLabelledby || undefined"
+      :aria-describedby="ariaDescribedby || undefined"
+      :aria-invalid="invalid ? 'true' : undefined"
       @input="onInput"
       @change="emit('change', ($event.target as HTMLInputElement).value)"
       @focus="emit('focus', $event)"
@@ -192,6 +303,7 @@ const onClear = (event: MouseEvent): void => {
       <UIcon name="close" size="sm" />
     </button>
     <span v-if="slots.suffix" class="u-input__suffix"><slot name="suffix" /></span>
+    <span v-if="showCount" class="u-input__count">{{ countText }}</span>
     <button
       v-if="slots.append"
       type="button"
@@ -216,7 +328,13 @@ const onClear = (event: MouseEvent): void => {
   border-radius: var(--uilo-radius-md);
   background: var(--uilo-color-bg-surface);
   color: var(--uilo-color-text-primary);
-  transition: border-color var(--uilo-duration-fast) var(--uilo-ease-out);
+  transition:
+    border-color var(--uilo-duration-fast) var(--uilo-ease-out),
+    background-color var(--uilo-duration-fast) var(--uilo-ease-out);
+}
+
+.u-input:hover:not(.is-disabled) {
+  border-color: var(--uilo-color-border-strong);
 }
 
 .u-input:focus-within {
@@ -320,8 +438,16 @@ const onClear = (event: MouseEvent): void => {
   cursor: not-allowed;
 }
 
+.u-input__prepend:focus-visible,
+.u-input__append:focus-visible,
+.u-input__clear:focus-visible {
+  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
+  outline-offset: calc(var(--uilo-focus-ring-offset) * -1);
+}
+
 .u-input__prefix,
-.u-input__suffix {
+.u-input__suffix,
+.u-input__count {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -334,6 +460,12 @@ const onClear = (event: MouseEvent): void => {
 
 .u-input__suffix {
   margin-left: var(--uilo-space-2);
+}
+
+.u-input__count {
+  margin-left: var(--uilo-space-2);
+  font-size: var(--uilo-font-size-12);
+  font-variant-numeric: tabular-nums;
 }
 
 .u-input__clear {

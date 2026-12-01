@@ -1,5 +1,8 @@
 {
   "meta.title": "输入框",
-  "meta.description": "单行文本输入，支持尺寸、无效态、可清空与前后缀。",
-  "examples.FeaturesDemo": "前缀与后缀"
+  "meta.description": "单行文本输入，支持尺寸、原生属性、无效态、字符计数、可清空与前后缀。",
+  "examples.BasicDemo": "基础用法",
+  "examples.SizesDemo": "尺寸",
+  "examples.FeaturesDemo": "前后缀与按钮",
+  "examples.NativeDemo": "原生属性与可访问性"
 }

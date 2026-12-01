@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/kit-input/blob/main/README.z
 
 > Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
-Single-line text input with sizes, invalid state, clearable and prefix/suffix slots.
+Single-line text input with sizes, native attributes, invalid state, character count, clearable and prefix/suffix content.
 
 - Category：Form
 - Since：0.1.0
@@ -36,23 +36,31 @@ import { ref } from 'vue';
 import { UInput } from '@uilo/kit-input';
 
 const value = ref('uilo');
+const limited = ref('uilo');
 const invalid = ref('bad value');
 </script>
 
 <template>
   <div class="demo">
-    <UInput v-model="value" placeholder="App name" />
-    <UInput v-model="value" clearable placeholder="Clearable" clear-label="Clear">
+    <UInput v-model="value" name="app-name" placeholder="App name" />
+    <UInput v-model="value" name="clearable" clearable placeholder="Clearable" clear-label="Clear">
       <template #prefix><UIcon name="search" size="sm" /></template>
     </UInput>
+    <UInput
+      v-model="limited"
+      name="limited"
+      :maxlength="20"
+      show-count
+      placeholder="Up to 20 characters"
+    />
     <UFormField label="App ID" hint="Lowercase letters, digits and dots" html-for="app-id">
       <UInput id="app-id" size="sm" placeholder="com.example.app" />
     </UFormField>
     <UFormField label="Invalid value" error="Enter a valid URL" html-for="bad">
       <UInput id="bad" v-model="invalid" invalid />
     </UFormField>
-    <UInput model-value="Read-only content" readonly />
-    <UInput model-value="Disabled content" disabled />
+    <UInput model-value="Read-only content" name="readonly" readonly />
+    <UInput model-value="Disabled content" name="disabled" disabled />
   </div>
 </template>
 
@@ -65,7 +73,37 @@ const invalid = ref('bad value');
 </style>
 ```
 
-### Prefix and suffix
+### Sizes
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UInput } from '@uilo/kit-input';
+
+const small = ref('Small');
+const medium = ref('Default');
+const large = ref('Large');
+</script>
+
+<template>
+  <div class="demo">
+    <UInput v-model="small" name="size-sm" size="sm" placeholder="Small" />
+    <UInput v-model="medium" name="size-md" size="md" placeholder="Default" />
+    <UInput v-model="large" name="size-lg" size="lg" placeholder="Large" />
+  </div>
+</template>
+
+<style scoped>
+.demo {
+  display: grid;
+  gap: var(--uilo-space-3);
+  max-width: 420px;
+}
+</style>
+```
+
+### Prefix, suffix and buttons
 
 ```vue
 <script setup lang="ts">
@@ -197,46 +235,144 @@ const onFilter = (): void => {
 </style>
 ```
 
+### Native attributes and accessibility
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UInput } from '@uilo/kit-input';
+
+const email = ref('');
+const search = ref('');
+</script>
+
+<template>
+  <div class="demo">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Native validation and description</h3>
+      <label id="input-native-label" class="demo-label" for="input-native">Email</label>
+      <UInput
+        id="input-native"
+        v-model="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        required
+        :minlength="5"
+        pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+        aria-labelledby="input-native-label"
+        aria-describedby="input-native-hint"
+        placeholder="name@example.com"
+      />
+      <p id="input-native-hint" class="demo-hint">Use a work email in the form name@example.com.</p>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Without a visible label</h3>
+      <UInput
+        v-model="search"
+        name="search"
+        aria-label="Search"
+        clearable
+        placeholder="Search components"
+      />
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.demo {
+  display: grid;
+  gap: var(--uilo-space-4);
+  max-width: 420px;
+}
+
+.demo-item {
+  display: grid;
+  gap: var(--uilo-space-2);
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-label {
+  color: var(--uilo-color-text-primary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-hint {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
 ## API
 
 ### Props
 
-| Prop            | Type                                                                        | Default                           | Description                                |
-| --------------- | --------------------------------------------------------------------------- | --------------------------------- | ------------------------------------------ |
-| `modelValue?`   | `string \| number`                                                          | `''`                              | Bound value.                               |
-| `type?`         | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'` | `'text'`                          | Native input type.                         |
-| `size?`         | `InputSize`                                                                 | `'md'`                            | Control height.                            |
-| `placeholder?`  | `string`                                                                    | `—`                               | Placeholder text.                          |
-| `disabled?`     | `boolean`                                                                   | `false`                           | Whether interaction is disabled.           |
-| `readonly?`     | `boolean`                                                                   | `false`                           | Read-only.                                 |
-| `invalid?`      | `boolean`                                                                   | `false`                           | Invalid state, sets aria-invalid.          |
-| `clearable?`    | `boolean`                                                                   | `false`                           | Show a clear button when there is a value. |
-| `id?`           | `string`                                                                    | `—`                               | Native id.                                 |
-| `name?`         | `string`                                                                    | `—`                               | Native name.                               |
-| `autocomplete?` | `string`                                                                    | `—`                               | Native autocomplete.                       |
-| `clearLabel?`   | `string`                                                                    | `Built-in "Clear" (locale-aware)` | Accessible name for the clear button.      |
+| Prop               | Type                                                                                  | Default                           | Description                                         |
+| ------------------ | ------------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------- |
+| `modelValue?`      | `string \| number`                                                                    | `''`                              | Bound value.                                        |
+| `type?`            | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'`           | `'text'`                          | Native input type.                                  |
+| `size?`            | `InputSize`                                                                           | `'md'`                            | Control height.                                     |
+| `placeholder?`     | `string`                                                                              | `—`                               | Placeholder text.                                   |
+| `disabled?`        | `boolean`                                                                             | `false`                           | Whether interaction is disabled.                    |
+| `readonly?`        | `boolean`                                                                             | `false`                           | Read-only.                                          |
+| `invalid?`         | `boolean`                                                                             | `false`                           | Invalid state, sets aria-invalid.                   |
+| `clearable?`       | `boolean`                                                                             | `false`                           | Show a clear button when there is a value.          |
+| `showCount?`       | `boolean`                                                                             | `false`                           | Show the character count.                           |
+| `maxlength?`       | `number`                                                                              | `—`                               | Native maximum length.                              |
+| `minlength?`       | `number`                                                                              | `—`                               | Native minimum length.                              |
+| `pattern?`         | `string`                                                                              | `—`                               | Native pattern.                                     |
+| `inputmode?`       | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `—`                               | Native inputmode.                                   |
+| `required?`        | `boolean`                                                                             | `false`                           | Whether required.                                   |
+| `id?`              | `string`                                                                              | `—`                               | Native id.                                          |
+| `name?`            | `string`                                                                              | `—`                               | Native name.                                        |
+| `autocomplete?`    | `string`                                                                              | `—`                               | Native autocomplete.                                |
+| `ariaLabel?`       | `string`                                                                              | `—`                               | Accessible name when no visible label is available. |
+| `ariaLabelledby?`  | `string`                                                                              | `—`                               | Id of the visible label.                            |
+| `ariaDescribedby?` | `string`                                                                              | `—`                               | Id of the hint or error text.                       |
+| `clearLabel?`      | `string`                                                                              | `Built-in "Clear" (locale-aware)` | Accessible name for the clear button.               |
 
 ### Events
 
-| Event               | Payload               | Description                                        |
-| ------------------- | --------------------- | -------------------------------------------------- |
-| `update:modelValue` | `[value: string]`     | Emitted when the value changes.                    |
-| `input`             | `[value: string]`     | Mirrors the native input event.                    |
-| `change`            | `[value: string]`     | Emitted on blur or commit.                         |
-| `clear`             | `[]`                  | Emitted when the clear button is clicked.          |
-| `focus`             | `[event: FocusEvent]` | Emitted on focus.                                  |
-| `blur`              | `[event: FocusEvent]` | Emitted on blur.                                   |
-| `prepend`           | `[]`                  | Fired when the attached prepend button is clicked. |
-| `append`            | `[]`                  | Fired when the attached append button is clicked.  |
+| Event               | Payload               | Description                                 |
+| ------------------- | --------------------- | ------------------------------------------- |
+| `update:modelValue` | `[value: string]`     | Emitted when the value changes.             |
+| `input`             | `[value: string]`     | Mirrors the native input event.             |
+| `change`            | `[value: string]`     | Emitted on blur or commit.                  |
+| `clear`             | `[]`                  | Emitted when the clear button is clicked.   |
+| `focus`             | `[event: FocusEvent]` | Emitted on focus.                           |
+| `blur`              | `[event: FocusEvent]` | Emitted on blur.                            |
+| `prepend`           | `[]`                  | Emitted when the prepend button is clicked. |
+| `append`            | `[]`                  | Emitted when the append button is clicked.  |
+
+### Exposed API
+
+| Method   | Type                       | Description |
+| -------- | -------------------------- | ----------- |
+| `input`  | `HTMLInputElement \| null` | —           |
+| `focus`  | `() => void`               | —           |
+| `blur`   | `() => void`               | —           |
+| `select` | `() => void`               | —           |
+| `clear`  | `() => void`               | —           |
 
 ### Slots
 
-| Slot      | Payload | Description                                                                            |
-| --------- | ------- | -------------------------------------------------------------------------------------- |
-| `prepend` | —       | Attached button on the left, e.g. a protocol prefix or filter; clicking emits prepend. |
-| `prefix`  | —       | Leading content.                                                                       |
-| `suffix`  | —       | Trailing content.                                                                      |
-| `append`  | —       | Attached button on the right, e.g. a search button; clicking emits append.             |
+| Slot      | Payload | Description                   |
+| --------- | ------- | ----------------------------- |
+| `prepend` | —       | Attached button on the left.  |
+| `prefix`  | —       | Leading content.              |
+| `suffix`  | —       | Trailing content.             |
+| `append`  | —       | Attached button on the right. |
 
 ### Type definitions
 

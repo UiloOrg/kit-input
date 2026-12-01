@@ -4,7 +4,7 @@
 
 > 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
 
-单行文本输入，支持尺寸、无效态、可清空与前后缀。
+单行文本输入，支持尺寸、原生属性、无效态、字符计数、可清空与前后缀。
 
 - 分类：表单
 - 起始版本：0.1.0
@@ -36,23 +36,31 @@ import { ref } from 'vue';
 import { UInput } from '@uilo/kit-input';
 
 const value = ref('uilo');
+const limited = ref('uilo');
 const invalid = ref('bad value');
 </script>
 
 <template>
   <div class="demo">
-    <UInput v-model="value" placeholder="应用名称" />
-    <UInput v-model="value" clearable placeholder="可清空" clear-label="清空">
+    <UInput v-model="value" name="app-name" placeholder="应用名称" />
+    <UInput v-model="value" name="clearable" clearable placeholder="可清空" clear-label="清空">
       <template #prefix><UIcon name="search" size="sm" /></template>
     </UInput>
+    <UInput
+      v-model="limited"
+      name="limited"
+      :maxlength="20"
+      show-count
+      placeholder="最多 20 个字符"
+    />
     <UFormField label="应用 ID" hint="小写字母、数字与点" html-for="app-id">
       <UInput id="app-id" size="sm" placeholder="com.example.app" />
     </UFormField>
     <UFormField label="非法值" error="请输入合法地址" html-for="bad">
       <UInput id="bad" v-model="invalid" invalid />
     </UFormField>
-    <UInput model-value="只读内容" readonly />
-    <UInput model-value="禁用内容" disabled />
+    <UInput model-value="只读内容" name="readonly" readonly />
+    <UInput model-value="禁用内容" name="disabled" disabled />
   </div>
 </template>
 
@@ -65,7 +73,37 @@ const invalid = ref('bad value');
 </style>
 ```
 
-### 前缀与后缀
+### 尺寸
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UInput } from '@uilo/kit-input';
+
+const small = ref('小尺寸');
+const medium = ref('默认尺寸');
+const large = ref('大尺寸');
+</script>
+
+<template>
+  <div class="demo">
+    <UInput v-model="small" name="size-sm" size="sm" placeholder="小尺寸" />
+    <UInput v-model="medium" name="size-md" size="md" placeholder="默认尺寸" />
+    <UInput v-model="large" name="size-lg" size="lg" placeholder="大尺寸" />
+  </div>
+</template>
+
+<style scoped>
+.demo {
+  display: grid;
+  gap: var(--uilo-space-3);
+  max-width: 420px;
+}
+</style>
+```
+
+### 前后缀与按钮
 
 ```vue
 <script setup lang="ts">
@@ -189,24 +227,106 @@ const onFilter = (): void => {
 </style>
 ```
 
+### 原生属性与可访问性
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue';
+
+import { UInput } from '@uilo/kit-input';
+
+const email = ref('');
+const search = ref('');
+</script>
+
+<template>
+  <div class="demo">
+    <section class="demo-item">
+      <h3 class="demo-item__title">原生校验与描述</h3>
+      <label id="input-native-label" class="demo-label" for="input-native">邮箱</label>
+      <UInput
+        id="input-native"
+        v-model="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        inputmode="email"
+        required
+        :minlength="5"
+        pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+        aria-labelledby="input-native-label"
+        aria-describedby="input-native-hint"
+        placeholder="name@example.com"
+      />
+      <p id="input-native-hint" class="demo-hint">使用工作邮箱，格式为 name@example.com。</p>
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">无可见标签</h3>
+      <UInput v-model="search" name="search" aria-label="搜索" clearable placeholder="搜索组件" />
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.demo {
+  display: grid;
+  gap: var(--uilo-space-4);
+  max-width: 420px;
+}
+
+.demo-item {
+  display: grid;
+  gap: var(--uilo-space-2);
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-label {
+  color: var(--uilo-color-text-primary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+
+.demo-hint {
+  margin: 0;
+  color: var(--uilo-color-text-muted);
+  font-size: var(--uilo-font-size-12);
+}
+</style>
+```
+
 ## API
 
 ### 属性
 
-| 属性            | 类型                                                                        | 默认值                    | 说明                        |
-| --------------- | --------------------------------------------------------------------------- | ------------------------- | --------------------------- |
-| `modelValue?`   | `string \| number`                                                          | `''`                      | 双向绑定值。                |
-| `type?`         | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'` | `'text'`                  | 原生 input 类型。           |
-| `size?`         | `InputSize`                                                                 | `'md'`                    | 控件高度。                  |
-| `placeholder?`  | `string`                                                                    | `—`                       | 占位文本。                  |
-| `disabled?`     | `boolean`                                                                   | `false`                   | 是否禁用。                  |
-| `readonly?`     | `boolean`                                                                   | `false`                   | 是否只读。                  |
-| `invalid?`      | `boolean`                                                                   | `false`                   | 错误态，写入 aria-invalid。 |
-| `clearable?`    | `boolean`                                                                   | `false`                   | 有值时展示清空按钮。        |
-| `id?`           | `string`                                                                    | `—`                       | 原生 id。                   |
-| `name?`         | `string`                                                                    | `—`                       | 原生 name。                 |
-| `autocomplete?` | `string`                                                                    | `—`                       | 原生 autocomplete。         |
-| `clearLabel?`   | `string`                                                                    | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。      |
+| 属性               | 类型                                                                                  | 默认值                    | 说明                        |
+| ------------------ | ------------------------------------------------------------------------------------- | ------------------------- | --------------------------- |
+| `modelValue?`      | `string \| number`                                                                    | `''`                      | 双向绑定值。                |
+| `type?`            | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'`           | `'text'`                  | 原生 input 类型。           |
+| `size?`            | `InputSize`                                                                           | `'md'`                    | 控件高度。                  |
+| `placeholder?`     | `string`                                                                              | `—`                       | 占位文本。                  |
+| `disabled?`        | `boolean`                                                                             | `false`                   | 是否禁用。                  |
+| `readonly?`        | `boolean`                                                                             | `false`                   | 是否只读。                  |
+| `invalid?`         | `boolean`                                                                             | `false`                   | 错误态，写入 aria-invalid。 |
+| `clearable?`       | `boolean`                                                                             | `false`                   | 有值时展示清空按钮。        |
+| `showCount?`       | `boolean`                                                                             | `false`                   | 展示字符计数。              |
+| `maxlength?`       | `number`                                                                              | `—`                       | 原生最大长度。              |
+| `minlength?`       | `number`                                                                              | `—`                       | 原生最小长度。              |
+| `pattern?`         | `string`                                                                              | `—`                       | 原生 pattern。              |
+| `inputmode?`       | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `—`                       | 原生 inputmode。            |
+| `required?`        | `boolean`                                                                             | `false`                   | 是否必填。                  |
+| `id?`              | `string`                                                                              | `—`                       | 原生 id。                   |
+| `name?`            | `string`                                                                              | `—`                       | 原生 name。                 |
+| `autocomplete?`    | `string`                                                                              | `—`                       | 原生 autocomplete。         |
+| `ariaLabel?`       | `string`                                                                              | `—`                       | 无可见标签时的可访问名称。  |
+| `ariaLabelledby?`  | `string`                                                                              | `—`                       | 关联可见标签的 id。         |
+| `ariaDescribedby?` | `string`                                                                              | `—`                       | 关联提示或错误文本的 id。   |
+| `clearLabel?`      | `string`                                                                              | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。      |
 
 ### 事件
 
@@ -220,6 +340,16 @@ const onFilter = (): void => {
 | `blur`              | `[event: FocusEvent]` | 失去焦点。                     |
 | `prepend`           | `[]`                  | 点击前缀按钮（prepend 插槽）。 |
 | `append`            | `[]`                  | 点击后缀按钮（append 插槽）。  |
+
+### 实例方法
+
+| 方法     | 类型                       | 说明           |
+| -------- | -------------------------- | -------------- |
+| `input`  | `HTMLInputElement \| null` | 原生输入元素。 |
+| `focus`  | `() => void`               | 聚焦。         |
+| `blur`   | `() => void`               | 失焦。         |
+| `select` | `() => void`               | 选中输入内容。 |
+| `clear`  | `() => void`               | 清空输入。     |
 
 ### 插槽
 
