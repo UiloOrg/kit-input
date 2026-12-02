@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UInput } from './UInput.vue';
 export type {
   Props as InputProps,

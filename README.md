@@ -318,29 +318,29 @@ const search = ref('');
 
 ### Props
 
-| Prop               | Type                                                                                  | Default                           | Description                                         |
-| ------------------ | ------------------------------------------------------------------------------------- | --------------------------------- | --------------------------------------------------- |
-| `modelValue?`      | `string \| number`                                                                    | `''`                              | Bound value.                                        |
-| `type?`            | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'`           | `'text'`                          | Native input type.                                  |
-| `size?`            | `InputSize`                                                                           | `'md'`                            | Control height.                                     |
-| `placeholder?`     | `string`                                                                              | `—`                               | Placeholder text.                                   |
-| `disabled?`        | `boolean`                                                                             | `false`                           | Whether interaction is disabled.                    |
-| `readonly?`        | `boolean`                                                                             | `false`                           | Read-only.                                          |
-| `invalid?`         | `boolean`                                                                             | `false`                           | Invalid state, sets aria-invalid.                   |
-| `clearable?`       | `boolean`                                                                             | `false`                           | Show a clear button when there is a value.          |
-| `showCount?`       | `boolean`                                                                             | `false`                           | Show the character count.                           |
-| `maxlength?`       | `number`                                                                              | `—`                               | Native maximum length.                              |
-| `minlength?`       | `number`                                                                              | `—`                               | Native minimum length.                              |
-| `pattern?`         | `string`                                                                              | `—`                               | Native pattern.                                     |
-| `inputmode?`       | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `—`                               | Native inputmode.                                   |
-| `required?`        | `boolean`                                                                             | `false`                           | Whether required.                                   |
-| `id?`              | `string`                                                                              | `—`                               | Native id.                                          |
-| `name?`            | `string`                                                                              | `—`                               | Native name.                                        |
-| `autocomplete?`    | `string`                                                                              | `—`                               | Native autocomplete.                                |
-| `ariaLabel?`       | `string`                                                                              | `—`                               | Accessible name when no visible label is available. |
-| `ariaLabelledby?`  | `string`                                                                              | `—`                               | Id of the visible label.                            |
-| `ariaDescribedby?` | `string`                                                                              | `—`                               | Id of the hint or error text.                       |
-| `clearLabel?`      | `string`                                                                              | `Built-in "Clear" (locale-aware)` | Accessible name for the clear button.               |
+| Prop               | Type                                                                                  | Default  | Description                                         |
+| ------------------ | ------------------------------------------------------------------------------------- | -------- | --------------------------------------------------- |
+| `modelValue?`      | `string \| number`                                                                    | `''`     | Bound value.                                        |
+| `type?`            | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'`           | `'text'` | Native input type.                                  |
+| `size?`            | `InputSize`                                                                           | `'md'`   | Control height.                                     |
+| `placeholder?`     | `string`                                                                              | `''`     | Placeholder text.                                   |
+| `disabled?`        | `boolean`                                                                             | `false`  | Whether interaction is disabled.                    |
+| `readonly?`        | `boolean`                                                                             | `false`  | Read-only.                                          |
+| `invalid?`         | `boolean`                                                                             | `false`  | Invalid state, sets aria-invalid.                   |
+| `clearable?`       | `boolean`                                                                             | `false`  | Show a clear button when there is a value.          |
+| `showCount?`       | `boolean`                                                                             | `false`  | Show the character count.                           |
+| `maxlength?`       | `number`                                                                              | `—`      | Native maximum length.                              |
+| `minlength?`       | `number`                                                                              | `—`      | Native minimum length.                              |
+| `pattern?`         | `string`                                                                              | `''`     | Native pattern.                                     |
+| `inputmode?`       | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `—`      | Native inputmode.                                   |
+| `required?`        | `boolean`                                                                             | `false`  | Whether required.                                   |
+| `id?`              | `string`                                                                              | `—`      | Native id.                                          |
+| `name?`            | `string`                                                                              | `''`     | Native name.                                        |
+| `autocomplete?`    | `string`                                                                              | `''`     | Native autocomplete.                                |
+| `ariaLabel?`       | `string`                                                                              | `''`     | Accessible name when no visible label is available. |
+| `ariaLabelledby?`  | `string`                                                                              | `''`     | Id of the visible label.                            |
+| `ariaDescribedby?` | `string`                                                                              | `''`     | Id of the hint or error text.                       |
+| `clearLabel?`      | `string`                                                                              | `''`     | Accessible name for the clear button.               |
 
 ### Events
 

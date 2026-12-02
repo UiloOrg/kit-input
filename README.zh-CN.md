@@ -304,29 +304,29 @@ const search = ref('');
 
 ### 属性
 
-| 属性               | 类型                                                                                  | 默认值                    | 说明                        |
-| ------------------ | ------------------------------------------------------------------------------------- | ------------------------- | --------------------------- |
-| `modelValue?`      | `string \| number`                                                                    | `''`                      | 双向绑定值。                |
-| `type?`            | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'`           | `'text'`                  | 原生 input 类型。           |
-| `size?`            | `InputSize`                                                                           | `'md'`                    | 控件高度。                  |
-| `placeholder?`     | `string`                                                                              | `—`                       | 占位文本。                  |
-| `disabled?`        | `boolean`                                                                             | `false`                   | 是否禁用。                  |
-| `readonly?`        | `boolean`                                                                             | `false`                   | 是否只读。                  |
-| `invalid?`         | `boolean`                                                                             | `false`                   | 错误态，写入 aria-invalid。 |
-| `clearable?`       | `boolean`                                                                             | `false`                   | 有值时展示清空按钮。        |
-| `showCount?`       | `boolean`                                                                             | `false`                   | 展示字符计数。              |
-| `maxlength?`       | `number`                                                                              | `—`                       | 原生最大长度。              |
-| `minlength?`       | `number`                                                                              | `—`                       | 原生最小长度。              |
-| `pattern?`         | `string`                                                                              | `—`                       | 原生 pattern。              |
-| `inputmode?`       | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `—`                       | 原生 inputmode。            |
-| `required?`        | `boolean`                                                                             | `false`                   | 是否必填。                  |
-| `id?`              | `string`                                                                              | `—`                       | 原生 id。                   |
-| `name?`            | `string`                                                                              | `—`                       | 原生 name。                 |
-| `autocomplete?`    | `string`                                                                              | `—`                       | 原生 autocomplete。         |
-| `ariaLabel?`       | `string`                                                                              | `—`                       | 无可见标签时的可访问名称。  |
-| `ariaLabelledby?`  | `string`                                                                              | `—`                       | 关联可见标签的 id。         |
-| `ariaDescribedby?` | `string`                                                                              | `—`                       | 关联提示或错误文本的 id。   |
-| `clearLabel?`      | `string`                                                                              | `内置“清除”（随 locale）` | 清空按钮的无障碍名称。      |
+| 属性               | 类型                                                                                  | 默认值   | 说明                        |
+| ------------------ | ------------------------------------------------------------------------------------- | -------- | --------------------------- |
+| `modelValue?`      | `string \| number`                                                                    | `''`     | 双向绑定值。                |
+| `type?`            | `'text' \| 'password' \| 'email' \| 'search' \| 'number' \| 'url' \| 'tel'`           | `'text'` | 原生 input 类型。           |
+| `size?`            | `InputSize`                                                                           | `'md'`   | 控件高度。                  |
+| `placeholder?`     | `string`                                                                              | `''`     | 占位文本。                  |
+| `disabled?`        | `boolean`                                                                             | `false`  | 是否禁用。                  |
+| `readonly?`        | `boolean`                                                                             | `false`  | 是否只读。                  |
+| `invalid?`         | `boolean`                                                                             | `false`  | 错误态，写入 aria-invalid。 |
+| `clearable?`       | `boolean`                                                                             | `false`  | 有值时展示清空按钮。        |
+| `showCount?`       | `boolean`                                                                             | `false`  | 展示字符计数。              |
+| `maxlength?`       | `number`                                                                              | `—`      | 原生最大长度。              |
+| `minlength?`       | `number`                                                                              | `—`      | 原生最小长度。              |
+| `pattern?`         | `string`                                                                              | `''`     | 原生 pattern。              |
+| `inputmode?`       | `'none' \| 'text' \| 'tel' \| 'url' \| 'email' \| 'numeric' \| 'decimal' \| 'search'` | `—`      | 原生 inputmode。            |
+| `required?`        | `boolean`                                                                             | `false`  | 是否必填。                  |
+| `id?`              | `string`                                                                              | `—`      | 原生 id。                   |
+| `name?`            | `string`                                                                              | `''`     | 原生 name。                 |
+| `autocomplete?`    | `string`                                                                              | `''`     | 原生 autocomplete。         |
+| `ariaLabel?`       | `string`                                                                              | `''`     | 无可见标签时的可访问名称。  |
+| `ariaLabelledby?`  | `string`                                                                              | `''`     | 关联可见标签的 id。         |
+| `ariaDescribedby?` | `string`                                                                              | `''`     | 关联提示或错误文本的 id。   |
+| `clearLabel?`      | `string`                                                                              | `''`     | 清空按钮的无障碍名称。      |
 
 ### 事件
 

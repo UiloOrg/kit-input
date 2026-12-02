@@ -170,13 +170,13 @@ export interface Expose {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize, useUiloLocale } from '@uilo/kit-config';
+import { useComponentSize, useUiloLocale, useComponentProps } from '@uilo/kit-config';
 import { UIcon } from '@uilo/kit-icon';
 import { computed, nextTick, ref, useAttrs, useSlots } from 'vue';
 
 import type { HTMLAttributes } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   modelValue: '',
   type: 'text',
   placeholder: '',
@@ -199,10 +199,11 @@ const props = withDefaults(defineProps<Props>(), {
   clearLabel: '',
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UInput', rawProps);
 defineOptions({ inheritAttrs: false });
 defineSlots<Slots>();
 
-const size = useComponentSize(props, ['sm', 'md', 'lg']);
+const resolvedSize = useComponentSize(props, ['sm', 'md', 'lg'], 'UInput');
 const { locale } = useUiloLocale();
 const slots = useSlots();
 const attrs = useAttrs();
@@ -253,7 +254,7 @@ defineExpose({ input: inputRef, focus, blur, select, clear });
     v-bind="rootAttrs"
     class="u-input"
     :class="[
-      `u-input--${size}`,
+      `u-input--${resolvedSize}`,
       { 'is-disabled': disabled, 'is-readonly': readonly, 'is-invalid': invalid },
     ]"
   >
