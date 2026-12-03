@@ -358,22 +358,25 @@ defineExpose({ input: inputRef, focus, blur, select, clear });
   --input-padding-x: var(--uilo-space-2);
 
   height: var(--uilo-control-height-sm);
+  min-height: var(--uilo-control-height-touch-min);
   padding: 0 var(--input-padding-x);
-  font-size: var(--uilo-font-size-12);
+  font-size: var(--uilo-font-size-input-sm);
 }
 
 .u-input--md {
   height: var(--uilo-control-height-md);
+  min-height: var(--uilo-control-height-touch-min);
   padding: 0 var(--input-padding-x);
-  font-size: var(--uilo-font-size-13);
+  font-size: var(--uilo-font-size-input-md);
 }
 
 .u-input--lg {
   --input-padding-x: var(--uilo-space-4);
 
   height: var(--uilo-control-height-lg);
+  min-height: var(--uilo-control-height-touch-min);
   padding: 0 var(--input-padding-x);
-  font-size: var(--uilo-font-size-14);
+  font-size: var(--uilo-font-size-input-lg);
 }
 
 .u-input__control {
