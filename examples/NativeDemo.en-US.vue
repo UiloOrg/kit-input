@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ULabel } from '@uilo/kit-label';
 import { ref } from 'vue';
 
 import { UInput } from '@uilo/kit-input';
@@ -11,7 +12,7 @@ const search = ref('');
   <div class="demo">
     <section class="demo-item">
       <h3 class="demo-item__title">Native validation and description</h3>
-      <label id="input-native-label" class="demo-label" for="input-native">Email</label>
+      <ULabel id="input-native-label" html-for="input-native" text="Email" />
       <UInput
         id="input-native"
         v-model="email"
@@ -56,12 +57,6 @@ const search = ref('');
 .demo-item__title {
   margin: 0;
   color: var(--uilo-color-text-secondary);
-  font-size: var(--uilo-font-size-13);
-  font-weight: var(--uilo-font-weight-medium);
-}
-
-.demo-label {
-  color: var(--uilo-color-text-primary);
   font-size: var(--uilo-font-size-13);
   font-weight: var(--uilo-font-weight-medium);
 }
