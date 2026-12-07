@@ -446,7 +446,7 @@ defineExpose({ input: inputRef, focus, blur, select, clear });
 .u-input__append:focus-visible,
 .u-input__clear:focus-visible {
   outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: calc(var(--uilo-focus-ring-offset) * -1);
+  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 
 .u-input__prefix,
