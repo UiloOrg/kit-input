@@ -102,7 +102,7 @@ const onFilter = (): void => {
 .demo-list {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .demo-item {
