@@ -334,14 +334,14 @@ defineExpose({ input: inputRef, focus, blur, select, clear });
     background-color var(--uilo-duration-fast) var(--uilo-ease-out);
 }
 
-.u-input:hover:not(.is-disabled) {
-  border-color: var(--uilo-color-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .u-input:hover:not(.is-disabled) {
+    border-color: var(--uilo-color-border-strong);
+  }
 }
 
 .u-input:focus-within {
-  border-color: var(--uilo-color-action-primary);
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: var(--uilo-pixel-offset);
+  border-color: var(--uilo-color-border-strong);
 }
 
 .u-input.is-invalid {
@@ -426,9 +426,11 @@ defineExpose({ input: inputRef, focus, blur, select, clear });
   cursor: pointer;
 }
 
-.u-input__prepend:hover:not(:disabled),
-.u-input__append:hover:not(:disabled) {
-  background: var(--uilo-color-bg-subtle);
+@media (hover: hover) and (pointer: fine) {
+  .u-input__prepend:hover:not(:disabled),
+  .u-input__append:hover:not(:disabled) {
+    background: var(--uilo-color-bg-subtle);
+  }
 }
 
 .u-input__prepend:active:not(:disabled),
@@ -440,13 +442,6 @@ defineExpose({ input: inputRef, focus, blur, select, clear });
 .u-input__append:disabled {
   color: var(--uilo-color-text-disabled);
   cursor: not-allowed;
-}
-
-.u-input__prepend:focus-visible,
-.u-input__append:focus-visible,
-.u-input__clear:focus-visible {
-  outline: var(--uilo-focus-ring-width) solid var(--uilo-color-focus-ring);
-  outline-offset: calc(-1 * var(--uilo-focus-ring-offset));
 }
 
 .u-input__prefix,
@@ -477,8 +472,8 @@ defineExpose({ input: inputRef, focus, blur, select, clear });
   margin-left: var(--uilo-space-2);
   align-items: center;
   justify-content: center;
-  width: var(--uilo-size-20);
-  height: var(--uilo-size-20);
+  width: max(var(--uilo-size-20), var(--uilo-control-height-touch-min));
+  height: max(var(--uilo-size-20), var(--uilo-control-height-touch-min));
   padding: 0;
   border: 0;
   border-radius: var(--uilo-radius-full);

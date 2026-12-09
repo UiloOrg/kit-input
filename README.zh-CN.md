@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/uilo-kit-lockup-dark.svg" />
+    <img src="./assets/uilo-kit-lockup.svg" alt="Uilo Kit" width="168" />
+  </picture>
+</p>
+
 # UInput 输入框
 
 [English](https://github.com/UiloOrg/kit-input/blob/main/README.md) | 简体中文
@@ -68,7 +75,7 @@ const invalid = ref('bad value');
 .demo {
   display: grid;
   gap: var(--uilo-space-3);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 </style>
 ```
@@ -98,7 +105,7 @@ const large = ref('大尺寸');
 .demo {
   display: grid;
   gap: var(--uilo-space-3);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 </style>
 ```
@@ -202,7 +209,7 @@ const onFilter = (): void => {
 .demo-list {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .demo-item {
@@ -272,7 +279,7 @@ const search = ref('');
 .demo {
   display: grid;
   gap: var(--uilo-space-4);
-  max-width: 420px;
+  max-width: var(--uilo-size-420);
 }
 
 .demo-item {
