@@ -16,7 +16,7 @@
 - 分类：表单
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-input](https://github.com/UiloOrg/kit-input)
-- 文档：[uilo.dev/zh-CN/components/input](https://uilo.dev/zh-CN/components/input)
+- 文档：[uiloorg.github.io/kit/zh-CN/components/input](https://uiloorg.github.io/kit/zh-CN/components/input)
 
 ## 安装
 

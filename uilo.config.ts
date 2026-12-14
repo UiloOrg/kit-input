@@ -1,0 +1,22 @@
+import { defineUiloConfig } from '@uilo/config/docs';
+
+export default defineUiloConfig({
+  docs: {
+    package: {
+      kind: 'component',
+      name: 'UInput',
+      slug: 'input',
+      siteId: 'kit',
+      sitePath: 'components/input',
+      category: { 'zh-CN': '表单', 'en-US': 'Form' },
+      since: '0.1.0',
+      examplesOrder: ['BasicDemo', 'SizesDemo', 'FeaturesDemo', 'NativeDemo'],
+      readmeBanner: {
+        light: './assets/uilo-kit-lockup.svg',
+        dark: './assets/uilo-kit-lockup-dark.svg',
+        alt: 'Uilo Kit',
+        width: 168,
+      },
+    },
+  },
+});
