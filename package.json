@@ -88,21 +88,5 @@
   },
   "publishConfig": {
     "access": "restricted"
-  },
-  "uilo": {
-    "name": "UInput",
-    "since": "0.1.0",
-    "examplesOrder": [
-      "BasicDemo",
-      "SizesDemo",
-      "FeaturesDemo",
-      "NativeDemo"
-    ],
-    "readmeBanner": {
-      "light": "./assets/uilo-kit-lockup.svg",
-      "dark": "./assets/uilo-kit-lockup-dark.svg",
-      "alt": "Uilo Kit",
-      "width": 168
-    }
   }
 }
