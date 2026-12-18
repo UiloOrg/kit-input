@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils';
 import { h, nextTick } from 'vue';
 import { describe, expect, it } from 'vitest';
 
-import UInput from '../src/UInput.vue';
+import { UInput } from '../src';
 
 describe('UInput', () => {
   it('双向绑定并透传前后缀插槽', async () => {
