@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-input/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 单行文本输入，支持尺寸、原生属性、无效态、字符计数、可清空与前后缀。
 
 - 分类：表单
