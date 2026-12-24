@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-input/blob/main/README.z
 Single-line text input with sizes, native attributes, invalid state, character count, clearable and prefix/suffix content.
 
 - Category: Form
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-input](https://github.com/UiloOrg/kit-input)
 - Documentation: [uiloorg.github.io/kit/components/input](https://uiloorg.github.io/kit/components/input)
 

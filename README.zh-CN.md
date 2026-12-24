@@ -12,7 +12,6 @@
 单行文本输入，支持尺寸、原生属性、无效态、字符计数、可清空与前后缀。
 
 - 分类：表单
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-input](https://github.com/UiloOrg/kit-input)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/input](https://uiloorg.github.io/kit/zh-CN/components/input)
 
