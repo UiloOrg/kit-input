@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-input",
   "version": "1.0.0",
-  "description": "Uilo base-vue UInput 组件",
+  "description": "UInput component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
