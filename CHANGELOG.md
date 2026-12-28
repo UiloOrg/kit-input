@@ -1,4 +1,6 @@
-## 0.2.0 (2026-12-09)
+## [1.0.1](https://github.com/UiloOrg/kit-input/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+## [1.0.0](https://github.com/UiloOrg/kit-input/compare/62283022eabd9bb245fc28468f00dfc175f3299e...v1.0.0) (2026-12-25)
 
 ### Features
 
@@ -6,7 +8,9 @@
 * **form:** 完善 input 组件实现、示例与文档 ([7a6d6c4](https://github.com/UiloOrg/kit-input/commit/7a6d6c4ce7aaa766720553e0b48e404e5e7dd96c))
 * **input:** 完善原生属性、字符计数与实例方法 ([5937690](https://github.com/UiloOrg/kit-input/commit/5937690ddcf7e5d285fc6e3b9c3b44bbe15e9285))
 * **mobile:** 适配移动端触控与尺寸 ([b196c2c](https://github.com/UiloOrg/kit-input/commit/b196c2cdb4bc26a570257ce00540a4476b1b7ce3))
+* 接入 conventional-changelog 双语更新日志 ([efaa099](https://github.com/UiloOrg/kit-input/commit/efaa09932da9a15a56f48234c62b58348f898f72))
 * 独立 input 组件仓 ([6228302](https://github.com/UiloOrg/kit-input/commit/62283022eabd9bb245fc28468f00dfc175f3299e))
+* 适配响应式单位、移动端交互与品牌资源 ([8df5e8a](https://github.com/UiloOrg/kit-input/commit/8df5e8aeca09cf888a5d47bd798bdfde91830152))
 
 ### Bug Fixes
 
